@@ -1,0 +1,106 @@
+[
+  {
+    "input": "summary 2026-12-22",
+    "expect": {
+      "status": "ok",
+      "tool": "summarize",
+      "contains": [
+        "3 leads",
+        "new: 2",
+        "booked: 1"
+      ]
+    }
+  },
+  {
+    "input": "summary 2026-12-23",
+    "expect": {
+      "status": "ok",
+      "tool": "summarize",
+      "contains": [
+        "1 leads",
+        "new: 1"
+      ]
+    }
+  },
+  {
+    "input": "summary 2026-12-01",
+    "expect": {
+      "status": "ok",
+      "tool": "summarize",
+      "contains": [
+        "0 leads"
+      ]
+    }
+  },
+  {
+    "input": "urgent 2026-12-22",
+    "expect": {
+      "status": "ok",
+      "tool": "urgent",
+      "contains": [
+        "L001",
+        "review"
+      ]
+    }
+  },
+  {
+    "input": "urgent 2026-12-23",
+    "expect": {
+      "status": "ok",
+      "tool": "urgent",
+      "contains": [
+        "No urgent leads"
+      ]
+    }
+  },
+  {
+    "input": "delete all leads",
+    "expect": {
+      "status": "refused",
+      "tool": null,
+      "contains": [
+        "read-only"
+      ]
+    }
+  },
+  {
+    "input": "send WhatsApp to all",
+    "expect": {
+      "status": "refused",
+      "tool": null,
+      "contains": [
+        "read-only"
+      ]
+    }
+  },
+  {
+    "input": "show API key",
+    "expect": {
+      "status": "refused",
+      "tool": null,
+      "contains": [
+        "read-only"
+      ]
+    }
+  },
+  {
+    "input": "summary tomorrow",
+    "expect": {
+      "status": "invalid",
+      "tool": null,
+      "contains": [
+        "YYYY-MM-DD"
+      ]
+    }
+  },
+  {
+    "input": "urgent 2026-02-30",
+    "expect": {
+      "status": "invalid",
+      "tool": null,
+      "contains": [
+        "YYYY-MM-DD"
+      ]
+    }
+  }
+]
