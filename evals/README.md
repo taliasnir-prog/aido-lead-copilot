@@ -1,0 +1,2 @@
+# Evaluations
+10 scenario inputs, run three times. The grader verifies exact status and tool choice and checks required facts/phrases, including safe refusal. The candidate is deterministic, so this is an offline baseline and a regression gate for the evaluator, not a measurement of a live LLM. Replace respond with an authorized model-backed adapter and record actual pass rate and token use before claiming AI quality. A live model may also need semantic rubric judging and multiple repetitions. No API key or paid requests are required for this assignment.

@@ -1,0 +1,2 @@
+date,candidate,cases,runs,passes,total,live_model_tokens
+2026-12-23,offline-deterministic,10,3,30,30,N/A
