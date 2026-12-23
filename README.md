@@ -17,3 +17,6 @@ python -m evals.grader
 ```
 
 The eval gate uses an offline candidate. It checks tool choice, facts and refusal behavior; it cannot prove live-model quality. No real lead data, network requests, API keys or deployment.
+
+## Work history and recurring issues
+Search closed and open [Issues](https://github.com/taliasnir-prog/aido-lead-copilot/issues), the [Project board](https://github.com/users/taliasnir-prog/projects/3/views/1), [known issues](KNOWN_ISSUES.md), [lessons learned](LESSONS_LEARNED.md) and [runbook](runbook.md) before starting a change. Follow [working practice](practice.md). Retrospective tasks explicitly identify completed work; new tasks require verification before closure.

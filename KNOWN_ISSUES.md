@@ -1,0 +1,11 @@
+# Known issues and verified solutions
+
+Search closed Issues before opening a new incident. This is a record of actual observations, not a list of imagined failures.
+
+## Resolved: connector could not write to new repository (#10)
+- Symptom: the existing GitHub connector could read but not write to the new repository.
+- Confirmed cause: the repository was not selected in the connector installation's repository-access list.
+- Fix: after owner approval, added this repository only, retaining prior selections. No credentials, application code, or other repository permissions changed.
+- Evidence: [issue #10](https://github.com/taliasnir-prog/aido-lead-copilot/issues/10), [merged PR #5](https://github.com/taliasnir-prog/aido-lead-copilot/pull/5), [CI run](https://github.com/taliasnir-prog/aido-lead-copilot/actions/runs/51350473568).
+- If recurring: confirm the affected repository and exact authorization error. Check its selected access and owner approval; do not expand access to all repositories. Verify that an approved feature-branch write works. Do not treat a failed network connection as proof of a permissions issue.
+- Prevention: check the scope of the connector before a new project's first write. This is an access/configuration issue, not a code bug; a software unit test cannot reproduce it. Verify the approved operation instead.
