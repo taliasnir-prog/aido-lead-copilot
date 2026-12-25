@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Lead Copilot - ניתוח לידים</title><link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="layout">
+    <aside>
+      <div class="brand"><div class="mark">LC</div><div><strong>Lead Copilot</strong><small>סביבת עבודה מקומית</small></div></div>
+      <button id="new-chat" class="new-chat">+ שיחה חדשה</button>
+      <section class="details"><h2>מקור הנתונים</h2><div class="metric"><span>לידים בנתוני הדמה</span><strong id="total">–</strong></div><div id="dates" class="dates"></div></section>
+      <div class="notice">נתוני דמה בלבד. המערכת אינה משנה לידים או שולחת הודעות.</div>
+    </aside>
+    <main>
+      <header><div><h1>ניתוח לידים</h1><span>שאלות ותובנות מהנתונים</span></div><div id="mode" class="mode">טוען...</div></header>
+      <div id="messages" class="messages" aria-live="polite">
+        <div id="welcome" class="welcome"><h2>איך אפשר לעזור?</h2><p>בחרו שאלה לדוגמה או הקלידו שאלה על הלידים.</p>
+          <div class="suggestions"><button data-q="כמה לידים התקבלו ב-2026-12-22?">כמה לידים התקבלו בתאריך מסוים?</button><button data-q="אילו לידים דחופים יש?">אילו לידים דורשים טיפול?</button><button data-q="תן סיכום לידים לפי ערוץ">סיכום לידים לפי ערוץ</button></div>
+        </div>
+      </div>
+      <form id="chat-form"><label for="question">שאלה לסוכן</label><div class="composer"><textarea id="question" placeholder="למשל: כמה לידים קיבלנו ב-2026-12-22?" maxlength="1000" rows="2" required></textarea><button id="send" type="submit">שליחה</button></div><p id="hint">התשובות מבוססות על נתוני דמה בלבד.</p></form>
+    </main>
+  </div>
+  <script src="/app.js" defer></script>
+</body>
+</html>

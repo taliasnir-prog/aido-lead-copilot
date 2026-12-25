@@ -1,35 +1,62 @@
 # Architecture and placement
 
-## Components
+## Components (implemented locally)
 ```mermaid
 flowchart LR
- UI[Future chat UI] --> API[Python backend / CLI prototype]
- API --> Model[Anthropic API - future optional model]
- API --> Tool[Read-only lead query]
- Tool --> Store[Demo data / future PostgreSQL]
+  U[User] --> UI[RTL web chat]
+  UI --> HTTP[Local HTTP API]
+  HTTP --> S[Chat service]
+  S --> D[Explicit demo mode]
+  S --> A[Bounded agent loop]
+  A <-->|Claude Messages API - live when configured| L[Anthropic LLM]
+  A --> T[Validated read-only tools]
+  D --> T
+  T --> DB[(SQLite synthetic leads)]
+  S --> H[(SQLite messages and runs)]
+  HTTP --> UI
 ```
 
-## Flows
-A user requests a date summary or urgent leads. The agent asks the read-only tool for data, builds a response and reports its tool call. Unsupported operations return a refusal without tools.
+## Chat flow
+```mermaid
+flowchart TD
+  Q[Question] --> V{Valid session and input?}
+  V -- No --> E[Return error]
+  V -- Yes --> M{Mode}
+  M -- Demo --> D[Deterministic demo]
+  M -- Live --> C{Daily attempt limit available?}
+  C -- No --> E
+  C -- Yes --> L[Send prompt and bounded history to Claude]
+  L --> R{Tool requested?}
+  R -- Yes --> B{Allowed tool and within limits?}
+  B -- No --> E
+  B -- Yes --> T[Run read-only query and return tool result]
+  T --> L
+  R -- No --> A[Response]
+  D --> A
+  A --> H[Save local conversation and run]
+  H --> W[Render answer and tool names]
+```
 
-## Storage
-Demo: synthetic records in Python, with unique lead ID as key. Future: PostgreSQL tables leads, chats, messages and runs, IDs as primary keys.
+Unknown tools or invalid arguments receive a structured tool error; if the overall round/tool limit is exceeded, the turn fails closed.
 
-## Model
-Future Claude model via API, bounded output and tool choice. The assignment uses an offline deterministic candidate to exercise grading; no claim of live LLM quality.
+## Code layout
+- static/: Hebrew RTL chat UI, served from loopback.
+- app/main.py: local Python HTTP server, input/host/origin checks, status, history and chat endpoints.
+- app/agent.py: Anthropic Messages API integration, structured tool loop, demo runner, usage.
+- app/tools.py: allowlist; validated date range and parameterized read-only SQL via app/db.py.
+- app/prompts/system.md: business role, source-grounded answers, language and boundaries.
+- data/leads.csv: four synthetic records; SQLite seeds idempotently.
+- tests/ and evals/: automated gates.
+- lead_copilot.py: original CLI preserved for backwards-compatible tests.
 
-## Limits
-Future: 30 requests/user/hour, 1,000 output tokens, $2/day. The prototype enforces a read-only tool allowlist and rejects malformed dates. Authentication, rate and cost limits are design requirements for a later release.
+## Placement, storage and secrets
+Local-only single-user server (Python 3.12 standard library; no third-party installation). SQLite stores leads, messages and runs in local-data/ (ignored). Live mode uses the external Anthropic service only with explicit environment configuration. Secrets never sent to the browser or committed. Planned next lesson: FastAPI or equivalent production backend, Railway hosting, PostgreSQL, authentication, retention, rate/cost controls and monitoring. Do not expose this local server publicly.
 
-## Hosting / Place
-Planned: Railway service serving UI/API (initial 0.5 vCPU / 512 MB estimate), PostgreSQL and optional cron only if a timed job is added. Anthropic hosts the model. Local prototype runs without network. No deployment in this assignment.
-
-## Secrets
-Future environment variables: ANTHROPIC_API_KEY, DATABASE_URL, APP_PASSWORD. Never commit secret values. Use local .env ignored by Git, hosted variables in a future Railway project.
+## Limits and observability
+Max 4 provider calls per turn; max 6 tool calls; 768 output tokens per request; 35s timeout per provider request; no retries. Default live-turn cap 5/day UTC, not a money cap. Completed live turns record input/output usage; failed turns count against the attempt limit but partial-token spend may be unknown. History context limited to 12 messages. Live evaluation is separately explicit and bounded by five cases. Provider charges depend on configured model; verify account and budget first.
 
 ## Decisions
-- 2026-12-23: Python standard library for a simple reproducible prototype; revisit if a web API is needed.
-- Synthetic local data rather than CRM access; revisit after approval and privacy review.
-- Read-only tool rather than sending or updating leads; revisit only after explicit approval and audit controls.
-- Planned PostgreSQL for persistence; revisit when requirements change.
-- Offline deterministic candidate for evaluation framework; revisit with an authorized live-model budget.
+- 2026-12-23: deterministic CLI preserved as offline baseline.
+- 2026-12-25: lecturer clarified real LLM and chat requirements. Implemented local chat, API adapter, tool loop, SQLite and dual-mode evals.
+- 2026-12-25: PyPI DNS blocked in development environment; use Python standard library HTTP server and Messages API directly. No dependency installs required. Revisit production framework in deployment lesson.
+- Synthetic data, no deployment, no real CRM writes. Live model behavior pending authorized real API evaluation.
