@@ -1,0 +1,1 @@
+"""Local Lead Copilot application."""

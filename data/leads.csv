@@ -1,0 +1,5 @@
+id,day,status,priority,channel
+L001,2026-12-22,new,urgent,Meta
+L002,2026-12-22,new,normal,Google
+L003,2026-12-22,booked,normal,Meta
+L004,2026-12-23,new,normal,Organic

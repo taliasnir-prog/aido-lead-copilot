@@ -21,3 +21,6 @@ These task records were added retrospectively when the original work was already
 - Distinguish a deterministic offline evaluation from live-model quality. The latter remains outside this assignment.
 - Use a feature branch and PR, even for documentation. CI passed on the initial PR and main; main protection was added after that initial merge.
 - Record only verified observations. Label retrospective history as such, and leave unverified work open.
+
+## Local chat upgrade - 2026-12-25
+See docs/local-chat-upgrade.md for evidence and issue IDs. Verify actual live-model behavior separately from deterministic and mocked tests; a working API adapter is not itself evidence of real model quality. No deployment. On Windows, close SQLite connections explicitly. Do not bypass network restrictions to install an optional dependency.

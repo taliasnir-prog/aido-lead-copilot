@@ -1,22 +1,44 @@
 # Lead Copilot | AIDO Assignment 8
 
-A small educational project for a read-only marketing lead assistant, using synthetic data. The offline candidate is a deterministic prototype, not a live AI integration.
+Local lead analysis chat in Hebrew. A real Claude Messages API integration is implemented, but **demo is the default** and no live-model quality claim is made until verified. Four synthetic leads only. No deployment.
 
-## Assignment scope
-- Design: [spec](spec.md) and [architecture](architecture.md).
-- Place: planned Railway service and PostgreSQL; no deployment or provisioning.
-- Manage: [practice](practice.md), agent instructions, Issues, branch/PR process and Project board.
-- Test/Eval: unit/integration tests in tests/, ten scenarios and a grader in evals/, CI workflow.
+## Run locally (Windows / PowerShell)
 
-## Run locally
-Python 3.12; standard library only.
-```sh
-python lead_copilot.py summary 2026-12-22
-python -m unittest discover -s tests -v
-python -m evals.grader
+```powershell
+python -m app.main
 ```
 
-The eval gate uses an offline candidate. It checks tool choice, facts and refusal behavior; it cannot prove live-model quality. No real lead data, network requests, API keys or deployment.
+Open http://127.0.0.1:8000. Example: "כמה לידים התקבלו ב-2026-12-22?" The demo mode shows deterministic answers, not AI. Chat history is stored in ignored local-data/. For a new conversation click "שיחה חדשה". Stop with Ctrl+C.
 
-## Work history and recurring issues
-Search closed and open [Issues](https://github.com/taliasnir-prog/aido-lead-copilot/issues), the [Project board](https://github.com/users/taliasnir-prog/projects/3/views/1), [known issues](KNOWN_ISSUES.md), [lessons learned](LESSONS_LEARNED.md) and [runbook](runbook.md) before starting a change. Follow [working practice](practice.md). Retrospective tasks explicitly identify completed work; new tasks require verification before closure.
+## Enable Claude (only after API access and spend approval)
+
+Set the provider model ID from your Anthropic account and enter the key only in your own PowerShell session (never in chat, Git or frontend):
+```powershell
+$env:LEAD_COPILOT_MODE = "live"
+$env:ANTHROPIC_MODEL = "<approved model ID>"
+$env:ANTHROPIC_API_KEY = Read-Host "Anthropic API key" -MaskInput
+$env:LIVE_MAX_TURNS_PER_DAY = "5"
+python -m app.main
+```
+PowerShell 7 supports MaskInput. Stop the server and clear the variables after testing. Use provider-level spend controls; the local turn cap is not a dollar ceiling. Do not expose this server publicly.
+
+## Tests / evaluation
+```powershell
+python -m unittest discover -s tests -v
+python -m evals.grader
+python -m evals.chat_eval
+```
+No key needed. Original CLI still works: python lead_copilot.py summary 2026-12-22.
+A separate real-model evaluation, only with authorized key and budget:
+```powershell
+python -m evals.chat_eval --live
+```
+This evaluates five cases, up to 20 provider calls, separately from the daily chat turn cap. It reports pass/fail plus tokens. Live model results are pending.
+
+## Design and management
+- [spec](spec.md), [architecture and flowcharts](architecture.md), [working practice](practice.md), [runbook](runbook.md).
+- [Issues](https://github.com/taliasnir-prog/aido-lead-copilot/issues) and [Project board](https://github.com/users/taliasnir-prog/projects/3/views/1).
+- [Known issues](KNOWN_ISSUES.md) and [lessons learned](LESSONS_LEARNED.md).
+- [Local chat upgrade](docs/local-chat-upgrade.md) records verification, limitations and remaining work.
+
+No real data or deployment. Local server is intentionally not production-ready.

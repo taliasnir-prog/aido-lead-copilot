@@ -12,3 +12,10 @@ Before troubleshooting, search GitHub Issues (including closed), KNOWN_ISSUES.md
 | CI failure | Review workflow logs; do not merge while red. | Required checks pass on PR. |
 
 Record the issue, cause, fix and evidence. If a prior fix no longer works, escalate and document the difference rather than repeatedly applying it. Deployment/production operations are excluded.
+
+## Local chat troubleshooting (2026-12-25)
+- Demo badge is expected until live mode, key and model are configured. A provider error is not replaced with a fabricated answer.
+- If the live API fails, check account billing, correct model ID, network access, and key locally; never print credentials.
+- If port 8000 is occupied, choose another local PORT; do not bind publicly.
+- SQLite cleanup on Windows: close all connections explicitly; rerun tests.
+- Provider spend: local attempt cap is not a dollar cap. Review provider limits before paid runs. Failed turns can incur unknown partial usage.
