@@ -1,25 +1,45 @@
 <!doctype html>
 <html lang="he" dir="rtl">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Lead Copilot - ניתוח לידים</title><link rel="stylesheet" href="/styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Lead Copilot | ניתוח לידים</title>
+  <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
   <div class="layout">
-    <aside>
-      <div class="brand"><div class="mark">LC</div><div><strong>Lead Copilot</strong><small>סביבת עבודה מקומית</small></div></div>
-      <button id="new-chat" class="new-chat">+ שיחה חדשה</button>
-      <section class="details"><h2>מקור הנתונים</h2><div class="metric"><span>לידים בנתוני הדמה</span><strong id="total">–</strong></div><div id="dates" class="dates"></div></section>
-      <div class="notice">נתוני דמה בלבד. המערכת אינה משנה לידים או שולחת הודעות.</div>
+    <aside aria-label="פרטי סביבת העבודה">
+      <div class="brand"><div class="mark" aria-hidden="true">LC</div><div><strong>Lead Copilot</strong><small>עוזר לניתוח לידים</small></div></div>
+      <button id="new-chat" class="new-chat"><span aria-hidden="true">+</span> שיחה חדשה</button>
+      <section class="details" aria-label="מקור הנתונים">
+        <div class="section-label"><span class="source-dot"></span> מקור הנתונים</div>
+        <div class="metric"><div><span>סה״כ לידים</span><strong id="total">-</strong></div><div class="metric-icon" aria-hidden="true"><i></i><i></i><i></i></div></div>
+        <div class="data-period"><span>טווח הנתונים</span><div id="dates" class="dates">-</div></div>
+        <div class="data-tag">נתוני דמה בלבד</div>
+      </section>
+      <div class="notice"><span class="lock-symbol" aria-hidden="true">✓</span><div><strong>גישה לקריאה בלבד</strong><p>העוזר מנתח מידע קיים ואינו משנה נתונים או שולח הודעות.</p></div></div>
+      <div class="sidebar-footer">AIDO · מטלה 8</div>
     </aside>
     <main>
-      <header><div><h1>ניתוח לידים</h1><span>שאלות ותובנות מהנתונים</span></div><div id="mode" class="mode">טוען...</div></header>
-      <div id="messages" class="messages" aria-live="polite">
-        <div id="welcome" class="welcome"><h2>איך אפשר לעזור?</h2><p>בחרו שאלה לדוגמה או הקלידו שאלה על הלידים.</p>
-          <div class="suggestions"><button data-q="כמה לידים התקבלו ב-2026-12-22?">כמה לידים התקבלו בתאריך מסוים?</button><button data-q="אילו לידים דחופים יש?">אילו לידים דורשים טיפול?</button><button data-q="תן סיכום לידים לפי ערוץ">סיכום לידים לפי ערוץ</button></div>
-        </div>
+      <header><div><h1>ניתוח לידים</h1><p>כל השאלות על נתוני הלידים, במקום אחד</p></div><div id="mode" class="mode" role="status">טוען...</div></header>
+      <div class="messages" id="messages" aria-live="polite">
+        <section id="welcome" class="welcome">
+          <div class="welcome-icon" aria-hidden="true"><span></span><span></span><span></span></div>
+          <h2>מה תרצו לדעת על הלידים שלכם?</h2>
+          <p class="welcome-text">קבלו תמונת מצב, זהו לידים שדורשים טיפול וגלו את ערוצי השיווק שמביאים לידים.</p>
+          <div class="suggestion-label">אפשר להתחיל עם אחת מהשאלות הבאות</div>
+          <div class="suggestions">
+            <button data-q="כמה לידים קיבלנו ב-2026-12-22?"><span class="suggestion-icon" aria-hidden="true">▥</span><span><strong>תמונת מצב</strong><small>כמה לידים התקבלו בתאריך מסוים?</small></span><span class="arrow" aria-hidden="true">←</span></button>
+            <button data-q="אילו לידים דחופים דורשים טיפול?"><span class="suggestion-icon urgent" aria-hidden="true">!</span><span><strong>לידים דחופים</strong><small>אילו לידים זקוקים לתשומת לב?</small></span><span class="arrow" aria-hidden="true">←</span></button>
+            <button data-q="מאילו ערוצי שיווק הגיעו הלידים?"><span class="suggestion-icon" aria-hidden="true">▤</span><span><strong>ערוצי שיווק</strong><small>מאילו מקורות הגיעו הלידים?</small></span><span class="arrow" aria-hidden="true">←</span></button>
+          </div>
+        </section>
       </div>
-      <form id="chat-form"><label for="question">שאלה לסוכן</label><div class="composer"><textarea id="question" placeholder="למשל: כמה לידים קיבלנו ב-2026-12-22?" maxlength="1000" rows="2" required></textarea><button id="send" type="submit">שליחה</button></div><p id="hint">התשובות מבוססות על נתוני דמה בלבד.</p></form>
+      <form id="chat-form">
+        <label for="question">שאלה לעוזר</label>
+        <div class="composer"><textarea id="question" placeholder="למשל: כמה לידים קיבלנו ב-2026-12-22?" maxlength="1000" rows="2" required></textarea><button id="send" type="submit">שליחה <span aria-hidden="true">↖</span></button></div>
+        <p id="hint">הנתונים לצורך הדגמה בלבד.</p>
+      </form>
     </main>
   </div>
   <script src="/format.js" defer></script>
