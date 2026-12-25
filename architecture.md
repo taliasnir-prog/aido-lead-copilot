@@ -59,4 +59,4 @@ Max 4 provider calls per turn; max 6 tool calls; 768 output tokens per request; 
 - 2026-12-23: deterministic CLI preserved as offline baseline.
 - 2026-12-25: lecturer clarified real LLM and chat requirements. Implemented local chat, API adapter, tool loop, SQLite and dual-mode evals.
 - 2026-12-25: PyPI DNS blocked in development environment; use Python standard library HTTP server and Messages API directly. No dependency installs required. Revisit production framework in deployment lesson.
-- Synthetic data, no deployment, no real CRM writes. Live model behavior pending authorized real API evaluation.
+- Synthetic data, no deployment, no real CRM writes. Live model smoke test and five-case evaluation passed on 2026-12-25; no deployment.

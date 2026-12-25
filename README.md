@@ -1,6 +1,6 @@
 # Lead Copilot | AIDO Assignment 8
 
-Local lead analysis chat in Hebrew. A real Claude Messages API integration is implemented, but **demo is the default** and no live-model quality claim is made until verified. Four synthetic leads only. No deployment.
+Local lead analysis chat in Hebrew. A real Claude Messages API integration is implemented, but **demo is the default** and the live model passed the five-case evaluation on 2026-12-25. Four synthetic leads only. No deployment.
 
 ## Run locally (Windows / PowerShell)
 
@@ -33,7 +33,7 @@ A separate real-model evaluation, only with authorized key and budget:
 ```powershell
 python -m evals.chat_eval --live
 ```
-This evaluates five cases, up to 20 provider calls, separately from the daily chat turn cap. It reports pass/fail plus tokens. Live model results are pending.
+This evaluates five cases, up to 20 provider calls, separately from the daily chat turn cap. It reports pass/fail plus tokens. Live results: 5/5 on Claude Haiku 5.5; see [record](evals/live-2026-12-25.json). Limited synthetic cases, not a production quality guarantee.
 
 ## Design and management
 - [spec](spec.md), [architecture and flowcharts](architecture.md), [working practice](practice.md), [runbook](runbook.md).

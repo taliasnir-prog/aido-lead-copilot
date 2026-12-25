@@ -9,7 +9,7 @@ from .agent import configured_client, demo_turn, live_turn, MAX_MESSAGE
 from .db import Store, ROOT
 
 MAX_BODY = 8192
-STATIC = {"/": "index.html", "/styles.css": "styles.css", "/app.js": "app.js"}
+STATIC = {"/": "index.html", "/styles.css": "styles.css", "/app.js": "app.js", "/format.js": "format.js"}
 TYPES = {".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8",
          ".js": "text/javascript; charset=utf-8"}
 
