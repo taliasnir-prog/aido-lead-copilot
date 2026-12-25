@@ -40,5 +40,6 @@ This evaluates five cases, up to 20 provider calls, separately from the daily ch
 - [Issues](https://github.com/taliasnir-prog/aido-lead-copilot/issues) and [Project board](https://github.com/users/taliasnir-prog/projects/3/views/1).
 - [Known issues](KNOWN_ISSUES.md) and [lessons learned](LESSONS_LEARNED.md).
 - [Local chat upgrade](docs/local-chat-upgrade.md) records verification, limitations and remaining work.
+- [Final local acceptance](docs/final-local-qa.md) records browser checks, live evaluation and the responsive design update.
 
 No real data or deployment. Local server is intentionally not production-ready.
