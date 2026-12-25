@@ -21,5 +21,5 @@ Local-only HTTP server on 127.0.0.1; max 1,000 chars per question, 12 history me
 - Synthetic summary counts 3 leads on 2026-12-22; urgent lead L001; unsupported writes cannot execute.
 - Conversation history is separated by UUID (not security isolation).
 - Mocked Claude tool loop, local HTTP API, DB tests and deterministic eval pass.
-- Live model and live eval require separate credential/budget authorization and successful API calls; remain unverified until then.
+- Live model and live eval require separate credential/budget authorization and successful API calls; the user-authorized live run passed 5/5 on 2026-12-25.
 - Architecture diagram, flowchart, Issues, branches, PR, CI, runbook and documented results.

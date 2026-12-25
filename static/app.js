@@ -11,7 +11,9 @@ function bubble(role, content, tools = [], error = false) {
   box.className = "message " + role + (error ? " error" : "");
   const label = document.createElement("div"); label.className = "label";
   label.textContent = role === "user" ? "אתם" : "Lead Copilot";
-  const text = document.createElement("div"); text.textContent = content; text.dir = "auto";
+  const text = document.createElement("div"); text.dir = "auto";
+  if (role === "assistant" && !error) renderBold(text, content);
+  else text.textContent = content;
   box.append(label,text);
   if (tools.length) {
     const list = document.createElement("div"); list.className = "tools";

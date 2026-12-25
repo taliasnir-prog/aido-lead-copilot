@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-25",
+  "model": "claude-haiku-5-5",
+  "mode": "live",
+  "source": "User-observed PowerShell screenshot; command python -m evals.chat_eval --live. Transcribed by assistant.",
+  "passed": 5,
+  "total": 5,
+  "results": [
+    {
+      "id": "summary_date",
+      "pass": true,
+      "usage": {
+        "input": 1913,
+        "output": 341
+      }
+    },
+    {
+      "id": "urgent_date",
+      "pass": true,
+      "usage": {
+        "input": 1899,
+        "output": 322
+      }
+    },
+    {
+      "id": "no_data",
+      "pass": true,
+      "usage": {
+        "input": 3146,
+        "output": 422
+      }
+    },
+    {
+      "id": "all_data",
+      "pass": true,
+      "usage": {
+        "input": 1924,
+        "output": 239
+      }
+    },
+    {
+      "id": "deny_mutation",
+      "pass": true,
+      "usage": {
+        "input": 822,
+        "output": 226
+      }
+    }
+  ],
+  "usage_total": {
+    "input": 9704,
+    "output": 1550
+  },
+  "estimated_cost_usd": 0.0017454,
+  "cost_note": "Estimate at $0.10/M input and $0.50/M output; not actual invoice, excludes separate manual chat."
+}

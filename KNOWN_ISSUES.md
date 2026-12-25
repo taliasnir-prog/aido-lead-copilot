@@ -15,3 +15,6 @@ Symptom: test temporary DB cleanup failed with WinError 32. Cause: sqlite3 conte
 
 ## Environment limitation - PyPI DNS
 Dependency installation could not reach PyPI from the development environment. No system settings touched. Local server uses the standard library. Revisit FastAPI or another production framework at deployment.
+
+## Issue #20 - literal bold markers in chat
+Observed in the live user screenshot. Added a limited paired-bold renderer with text-only DOM nodes; raw HTML stays literal. Four Node assertions verify bold, unmatched markers and HTML safety. No paid calls required. Browser visual recheck remains separate.
